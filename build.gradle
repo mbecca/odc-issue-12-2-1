@@ -1,0 +1,57 @@
+plugins {
+	id 'java'
+    id 'io.quarkus' version "${quarkusPluginVersion}"
+	id "org.owasp.dependencycheck" version "12.2.1"
+}
+
+version = '0.1.0'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+compileJava {
+    options.encoding = 'UTF-8'
+    options.compilerArgs << '-parameters'
+}
+
+dependencyCheck {
+	autoUpdate= false
+
+	format='ALL'
+	
+	analyzers {
+		pyDistributionEnabled= false
+		pyPackageEnabled= false
+		rubygemsEnabled= false
+		opensslEnabled= false
+		nuspecEnabled= false
+		nugetconfEnabled= false
+		assemblyEnabled= false
+		msbuildEnabled= false
+		cmakeEnabled= false
+		autoconfEnabled= false
+		composerEnabled= false
+		cocoapodsEnabled= false
+		swiftEnabled= false
+		bundleAuditEnabled= false
+		golangDepEnabled= false
+		golangModEnabled= false
+		nodeEnabled= false
+		archiveEnabled= false
+	
+		ossIndex {
+			enabled = false
+		}
+	}
+
+	data {
+      directory=project.findProperty('dependencyCheck.data.directory')!=null ? project.findProperty('dependencyCheck.data.directory') : "/tmp/updater/nvd-12"
+    }
+}
+
+
+wrapper {
+    gradleVersion = '9.1.0'    
+}
